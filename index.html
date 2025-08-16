@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- القائمة الجانبية -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>LISTS</h1>
+            </div>
+            
+            <div class="add-list-section">
+                <button id="addListBtn" class="add-list-btn">
+                    <span class="plus-icon">+</span>
+                    Add a new list
+                </button>
+                
+                <div id="addListForm" class="add-list-form hidden">
+                    <input type="text" id="listNameInput" placeholder="List name" class="list-name-input">
+                    <div class="form-buttons">
+                        <button id="confirmAddList" class="confirm-btn">✓</button>
+                        <button id="cancelAddList" class="cancel-btn">✕</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="listsContainer" class="lists-container">
+                <!-- القوائم ستظهر هنا -->
+            </div>
+        </div>
+        
+        <!-- المنطقة الرئيسية -->
+        <div class="main-area">
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">+</div>
+                    <h2>Welcome to the lists</h2>
+                    <p>Start by creating a new list from the side menu.</p>
+                </div>
+            </div>
+            
+            <div id="listView" class="list-view hidden">
+                <div class="list-header">
+                    <h2 id="currentListTitle">List name</h2>
+                    <button id="addItemBtn" class="add-item-btn hidden">
+                        <span class="plus-icon">+</span>
+                       Add item
+                    </button>
+                </div>
+                
+                <div id="emptyListMessage" class="empty-list-message">
+                    <div class="empty-icon">+</div>
+                    <h3 id="emptyListTitle">Empty list</h3>
+                    <p>There are no items in this list yet.</p>
+                    <button id="addFirstItemBtn" class="add-first-item-btn">
+                        <span class="plus-icon">+</span>
+                        Add item
+                    </button>
+                </div>
+                
+                <div id="itemsGrid" class="items-grid hidden">
+                    <!-- العناصر ستظهر هنا -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نموذج إضافة عنصر -->
+    <div id="addItemModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add a new item</h3>
+                <button id="closeModal" class="close-btn">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Photo</label>
+                    <div class="image-upload-area">
+                        <input type="file" id="imageInput" accept="image/*" class="hidden">
+                        <button id="uploadImageBtn" class="upload-btn">
+                            📁 Upload a photo
+                        </button>
+                        <div id="imagePreview" class="image-preview hidden">
+                            <img id="previewImg" src="" alt="معاينة">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>the name</label>
+                    <input type="text" id="itemNameInput" placeholder="Item name" class="item-name-input">
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="confirmAddItem" class="confirm-btn" disabled>
+                    ✓ Confirm
+                </button>
+                <button id="cancelAddItem" class="cancel-btn">
+                    ✕ Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- خلفية النموذج -->
+    <div id="modalOverlay" class="modal-overlay hidden"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
